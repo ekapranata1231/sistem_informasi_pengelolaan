@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class Mahasiswa extends Model
+{
+    use HasFactory;
+    protected $fillable = [
+        'nim',
+        'nama',
+        'jurusan',
+        'angkatan',
+        'user_id',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function krs()
+    {
+        return $this->hasMany(Krs::class);
+    }
+}
